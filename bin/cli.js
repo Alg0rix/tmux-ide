@@ -326,8 +326,8 @@ function splitPane(targetPane, direction, cwd, percent) {
       direction === "vertical" ? "-v" : "-h",
       "-c",
       cwd,
-      "-p",
-      String(percent)
+      "-l",
+      `${percent}%`
     ],
     { encoding: "utf-8" }
   ).trim();
@@ -27336,7 +27336,8 @@ var require_package = __commonJS({
         "scripts",
         "skill",
         "templates",
-        "dashboard/dist"
+        "dashboard/dist",
+        "packages/daemon/dist"
       ],
       scripts: {
         build: "pnpm build:cli",
@@ -27345,8 +27346,8 @@ var require_package = __commonJS({
         prepublishOnly: "pnpm build:cli && pnpm check && pnpm --filter @tmux-ide/dashboard build && node scripts/prepublish-check.mjs",
         typecheck: 'echo "root typecheck deferred to per-package turbo run"',
         dev: "node bin/cli.js",
-        test: "vitest run",
-        "test:unit": "vitest run",
+        test: "vitest run --dir src src/cli.test.ts",
+        "test:unit": "vitest run --dir src src/cli.test.ts",
         "test:chat-e2e": "pnpm --filter @tmux-ide/daemon exec vitest run src/chat/__tests__/chat-pipeline.e2e.test.ts",
         lint: "eslint bin scripts packages/contracts/src packages/tmux-bridge/src packages/daemon/src packages/v2-solid-widgets/src packages/chat-solid/src && pnpm run check:silo-mounts",
         "lint:workspace": "turbo run lint && pnpm run check:silo-mounts",
@@ -27388,7 +27389,6 @@ var require_package = __commonJS({
         "@hono/node-server": "^1.19.11",
         "@hono/zod-validator": "^0.7.6",
         "@opentui/core": "^0.1.88",
-        "@opentui/core-darwin-arm64": "^0.1.88",
         "@opentui/solid": "^0.1.88",
         "@parcel/watcher": "^2.5.6",
         "@types/ws": "^8.18.1",
@@ -27405,6 +27405,11 @@ var require_package = __commonJS({
         "vscode-languageserver-protocol": "^3.17.5",
         ws: "^8.20.0",
         zod: "^4.3.6"
+      },
+      optionalDependencies: {
+        "@opentui/core-darwin-arm64": "^0.1.88",
+        "@opentui/core-linux-arm64": "^0.1.88",
+        "@opentui/core-linux-x64": "^0.1.88"
       },
       pnpm: {
         onlyBuiltDependencies: [
@@ -27428,7 +27433,8 @@ var require_package = __commonJS({
         globals: "^17.4.0",
         prettier: "^3.8.1",
         turbo: "^2.3.3",
-        typescript: "^5.9.3"
+        typescript: "^5.9.3",
+        vitest: "^4.1.0"
       }
     };
   }

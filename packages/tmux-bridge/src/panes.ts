@@ -54,8 +54,8 @@ export function splitPane(
         direction === "vertical" ? "-v" : "-h",
         "-c",
         cwd,
-        "-p",
-        String(percent),
+        "-l",
+        `${percent}%`,
       ],
       { encoding: "utf-8" },
     ) as string

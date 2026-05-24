@@ -64,7 +64,6 @@
     "@hono/node-server": "^1.19.11",
     "@hono/zod-validator": "^0.7.6",
     "@opentui/core": "^0.1.88",
-    "@opentui/core-darwin-arm64": "^0.1.88",
     "@opentui/solid": "^0.1.88",
     "@parcel/watcher": "^2.5.6",
     "@types/ws": "^8.18.1",
@@ -81,6 +80,11 @@
     "vscode-languageserver-protocol": "^3.17.5",
     "ws": "^8.20.0",
     "zod": "^4.3.6"
+  },
+  "optionalDependencies": {
+    "@opentui/core-darwin-arm64": "^0.1.88",
+    "@opentui/core-linux-arm64": "^0.1.88",
+    "@opentui/core-linux-x64": "^0.1.88"
   },
   "pnpm": {
     "onlyBuiltDependencies": [

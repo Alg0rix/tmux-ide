@@ -218,12 +218,14 @@ describe("splitPane", () => {
     expect(!args.includes("-v")).toBeTruthy();
   });
 
-  it("passes percent correctly", () => {
+  it("passes percentage size with tmux 3.4-compatible -l syntax", () => {
     mockExec.mockImplementation(() => "%3\n");
     splitPane("%0", "vertical", "/workspace", 42);
     const args = mockExec.mock.calls[0][1];
-    const pIdx = args.indexOf("-p");
-    expect(args[pIdx + 1]).toBe("42");
+    const sizeIdx = args.indexOf("-l");
+    expect(sizeIdx).toBeGreaterThan(-1);
+    expect(args[sizeIdx + 1]).toBe("42%");
+    expect(args.includes("-p")).toBe(false);
   });
 
   it("returns trimmed pane ID", () => {
